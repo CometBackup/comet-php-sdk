@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-02 v5.3.0
+
+- Based on Comet 26.11.4
+- Add the DisableLinuxSandboxing option to DeviceConfig (Comet 26.11.4 and later)
+- Add the ConfigHash field to DestinationConfig (Comet 26.11.4 and later)
+
 ## 2026-11-25 v5.2.0
 
 - Based on Comet 26.11.3
