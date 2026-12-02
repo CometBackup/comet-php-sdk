@@ -64,6 +64,16 @@ class DeviceConfig {
 	public $NinjaOneNodeId = 0;
 
 	/**
+	 * Default disabled. If set, Linux devices do not perform file operations inside other users' home
+	 * directories as the owning user.
+	 * This allows backing up and restoring root-owned content inside system-user home directories (e.g.
+	 * /var/backups), but removes protection against symlinks placed by those users.
+	 *
+	 * @var boolean
+	 */
+	public $DisableLinuxSandboxing = false;
+
+	/**
 	 * A hash of a hardware-derived secret that the device supplies on every device-scoped API call,
 	 * binding the device to its DeviceID.
 	 * The server sets it when the device registers, or on first use for devices registered before this
@@ -141,6 +151,9 @@ class DeviceConfig {
 		if (property_exists($sc, 'NinjaOneNodeId') && !is_null($sc->NinjaOneNodeId)) {
 			$this->NinjaOneNodeId = (int)($sc->NinjaOneNodeId);
 		}
+		if (property_exists($sc, 'DisableLinuxSandboxing') && !is_null($sc->DisableLinuxSandboxing)) {
+			$this->DisableLinuxSandboxing = (bool)($sc->DisableLinuxSandboxing);
+		}
 		if (property_exists($sc, 'DeviceSecretHash') && !is_null($sc->DeviceSecretHash)) {
 			$this->DeviceSecretHash = (string)($sc->DeviceSecretHash);
 		}
@@ -157,6 +170,7 @@ class DeviceConfig {
 			case 'ClientVersion':
 			case 'SyncroUUID':
 			case 'NinjaOneNodeId':
+			case 'DisableLinuxSandboxing':
 			case 'DeviceSecretHash':
 			case 'DeviceSecretHashFormat':
 				break;
@@ -252,6 +266,7 @@ class DeviceConfig {
 		$ret["ClientVersion"] = $this->ClientVersion;
 		$ret["SyncroUUID"] = $this->SyncroUUID;
 		$ret["NinjaOneNodeId"] = $this->NinjaOneNodeId;
+		$ret["DisableLinuxSandboxing"] = $this->DisableLinuxSandboxing;
 		$ret["DeviceSecretHash"] = $this->DeviceSecretHash;
 		$ret["DeviceSecretHashFormat"] = $this->DeviceSecretHashFormat;
 

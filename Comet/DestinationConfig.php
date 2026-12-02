@@ -383,6 +383,15 @@ class DestinationConfig {
 	public $RepoInitTimestamp = 0;
 
 	/**
+	 * A hash of the Storage Vault's stored config file, recorded by the backup client. Used for
+	 * verification during key rotation.
+	 *
+	 * @var string
+	 * This field is available in Comet 26.11.4 and later.
+	 */
+	public $ConfigHash = "";
+
+	/**
 	 * Storage Vault quota
 	 *
 	 * @var boolean
@@ -703,6 +712,9 @@ class DestinationConfig {
 		if (property_exists($sc, 'RepoInitTimestamp')) {
 			$this->RepoInitTimestamp = (int)($sc->RepoInitTimestamp);
 		}
+		if (property_exists($sc, 'ConfigHash') && !is_null($sc->ConfigHash)) {
+			$this->ConfigHash = (string)($sc->ConfigHash);
+		}
 		if (property_exists($sc, 'StorageLimitEnabled')) {
 			$this->StorageLimitEnabled = (bool)($sc->StorageLimitEnabled);
 		}
@@ -808,6 +820,7 @@ class DestinationConfig {
 			case 'EncryptionKeyEncryptionMethod':
 			case 'EncryptedEncryptionKey':
 			case 'RepoInitTimestamp':
+			case 'ConfigHash':
 			case 'StorageLimitEnabled':
 			case 'StorageLimitBytes':
 			case 'StorageLimitID':
@@ -998,6 +1011,7 @@ class DestinationConfig {
 		$ret["EncryptionKeyEncryptionMethod"] = $this->EncryptionKeyEncryptionMethod;
 		$ret["EncryptedEncryptionKey"] = $this->EncryptedEncryptionKey;
 		$ret["RepoInitTimestamp"] = $this->RepoInitTimestamp;
+		$ret["ConfigHash"] = $this->ConfigHash;
 		$ret["StorageLimitEnabled"] = $this->StorageLimitEnabled;
 		$ret["StorageLimitBytes"] = $this->StorageLimitBytes;
 		$ret["StorageLimitID"] = $this->StorageLimitID;
